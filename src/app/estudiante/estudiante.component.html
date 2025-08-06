@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <h2>Gestión de Estudiantes</h2>
+
+  <form (submit)="!editando ? agregar() : null; $event.preventDefault()" class="mb-4">
+    <div class="d-flex flex-wrap gap-4 justify-content-center align-items-start">
+
+      <!-- Nombre -->
+      <div class="form-group-custom">
+        <label for="nombre" class="form-label text-center">Nombre</label>
+        <input [(ngModel)]="nuevoEstudiante.nombre"
+               name="nombre" id="nombre"
+               class="form-control"
+               style="width: 200px;"
+               placeholder="Ingrese nombre" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group-custom">
+        <label for="email" class="form-label text-center">Email</label>
+        <input [(ngModel)]="nuevoEstudiante.email"
+               name="email" id="email"
+               class="form-control"
+               style="width: 250px;"
+               placeholder="Ingrese email" required>
+      </div>
+
+      <!-- Carrera -->
+      <div class="form-group-custom">
+        <label for="carrera" class="form-label text-center">Carrera</label>
+        <input [(ngModel)]="nuevoEstudiante.carrera"
+               name="carrera" id="carrera"
+               class="form-control"
+               style="width: 200px;"
+               placeholder="Ingrese carrera" required>
+      </div>
+
+      <!-- Semestre -->
+      <div class="form-group-custom">
+        <label for="semestre" class="form-label text-center">Semestre</label>
+        <input [(ngModel)]="nuevoEstudiante.semestre"
+               name="semestre" id="semestre"
+               type="number" min="1"
+               class="form-control"
+               style="width: 100px;"
+               required>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-group-custom">
+        <div class="d-grid gap-2">
+          @if (!editando) {
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          }
+          @if (editando) {
+            <button class="btn btn-warning" type="button" (click)="actualizar()">Actualizar</button>
+            <button class="btn btn-secondary" type="button" (click)="cancelarEdicion()">Cancelar</button>
+          }
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- Tabla -->
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Carrera</th>
+        <th>Semestre</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let estudiante of estudiantes">
+        <td>{{ estudiante.id }}</td>
+        <td>{{ estudiante.nombre }}</td>
+        <td>{{ estudiante.email }}</td>
+        <td>{{ estudiante.carrera }}</td>
+        <td>{{ estudiante.semestre }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-1" (click)="editar(estudiante)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(estudiante.id!)">Eliminar</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
